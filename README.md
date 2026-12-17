@@ -1,13 +1,15 @@
-# Savanna Pages (ask-a-kenyan)
+# Ask a Kenyan: the bookshop
 
-An online bookshop dedicated to books by **Kenyan authors** about **safari journeys across the savanna** and **golf on Africa's savanna**. It sells to customers in **Australia, the United States, Canada, the UK and Europe**, in their own currency.
+Online shop for the **Ask a Kenyan** series by Paul Omollo and Christopher Omondi: five practical guides to safari, the Maasai Mara, road trips, the coast and golf in Kenya. It sells to customers in **Australia, the United States, Canada, the UK and Europe**, in their own currency.
 
-> ⚠️ The 10 books and 5 blog posts in `data/seed.json` are **sample data** (placeholder titles, authors and excerpts). Replace them from the admin dashboard with the real books you stock before going live.
+The look (Anton titles, Archivo text, Fraunces italics, Ankara bands, the Kenyan flag stripe) and the book covers come from the *Ask a Kenyan Cover Concepts* board. Covers are the "A · Sun" designs with Ankara bands, exported to `public/covers/`.
+
+> ⚠️ Before going live, check in `data/seed.json` or the admin dashboard: **prices are placeholders**, ISBNs and publication years are blank, and the 5 blog posts are drafts written for launch. Book titles, subtitles, back-cover copy and author bios come from the cover concepts.
 
 ## Features
 
 - Catalog with Safari / Golf filters, search and a detail view for each book
-- **Read a preview**: an excerpt from each book in a book-style reader
+- **Look inside**: back cover, "Inside" contents and an optional sample excerpt for each book
 - **Blog** with article cards on the home page and a reader for each post (links like `/#post-<slug>`)
 - **Admin dashboard** at `/admin` to create, edit, publish/unpublish and delete books and posts
 - REST API backed by SQLite, with validation, auth, rate limiting and tests
@@ -42,7 +44,9 @@ With no keys set, the site runs in **preview mode** and checkout is simulated.
 
 Set `ADMIN_TOKEN` in `.env` to a long random value (`openssl rand -hex 32`), restart, then open http://localhost:3000/admin and sign in with that token.
 
-On first start the database (`data/bookshop.db`) is created and filled with the sample content. To wipe and reload the samples: `npm run seed -- --reset`.
+On first start the database (`data/bookshop.db`) is created and filled with the 5 books and the launch blog posts. If you ran an earlier version, reload the content with `npm run seed -- --reset` (this deletes all books and posts first).
+
+To add a book with its own cover, put the images in `public/covers/` and enter `/covers/your-file.webp` in the admin form, or use any https:// image URL.
 
 ### Keys
 
@@ -65,7 +69,7 @@ Public (published items only):
 
 | Method | Path | Notes |
 |---|---|---|
-| GET | `/api/books` | `?q=&theme=safari\|golf&featured=true&sort=newest\|oldest\|title\|year&page=1&limit=20` |
+| GET | `/api/books` | `?q=&theme=safari\|travel\|golf&featured=true&sort=series\|newest\|oldest\|title\|year&page=1&limit=20` |
 | GET | `/api/books/:slug` | includes `preview` |
 | GET | `/api/posts` | `?q=&tag=&sort=&page=&limit=` |
 | GET | `/api/posts/:slug` | |
@@ -97,7 +101,7 @@ Run the tests with `npm test`.
 
 ## Before going live
 
-1. Replace the sample books and posts with real ones (admin dashboard).
+1. Set real prices, ISBNs and years, and review the blog posts (admin dashboard).
 2. Switch to live Stripe and PayPal keys and set `SITE_URL` to your domain.
 3. Turn on Stripe Tax (or set tax rates) for US sales tax, AU/CA GST and EU/UK VAT. See `automatic_tax` in `server.js`.
 4. Store orders (a database such as Postgres or Supabase) and send confirmation emails.
@@ -116,6 +120,8 @@ src/routes/            content (public), admin (CRUD), checkout (Stripe, PayPal)
 data/seed.json         Sample books and blog posts
 scripts/seed.js        npm run seed [-- --reset]
 public/                Storefront (index.html, app.js) and admin (admin.html, admin.js)
+public/covers/         Front and back covers and Ankara bands for the 5 books
+public/fonts/          Anton, Archivo and Fraunces (SIL Open Font License)
 test/api.test.js       API tests
 ```
 

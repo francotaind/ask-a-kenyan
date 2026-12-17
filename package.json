@@ -1,7 +1,7 @@
 {
-  "name": "savanna-pages-bookshop",
+  "name": "ask-a-kenyan-bookshop",
   "version": "1.0.0",
-  "description": "Online bookshop for Kenyan authors writing about safari and golf in the savanna",
+  "description": "Online bookshop for the Ask a Kenyan travel guide series",
   "main": "server.js",
   "type": "module",
   "scripts": {

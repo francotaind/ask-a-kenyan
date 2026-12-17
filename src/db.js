@@ -45,6 +45,41 @@ const MIGRATIONS = [
      updated_at   TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
    );
    CREATE INDEX posts_published ON posts (published, published_at);`,
+
+  // 2: series fields from the Ask a Kenyan covers, and a "travel" theme
+  `CREATE TABLE books_v2 (
+     id             INTEGER PRIMARY KEY AUTOINCREMENT,
+     slug           TEXT    NOT NULL UNIQUE,
+     series_no      INTEGER,
+     title          TEXT    NOT NULL,
+     subtitle       TEXT    NOT NULL DEFAULT '',
+     author         TEXT    NOT NULL,
+     theme          TEXT    NOT NULL CHECK (theme IN ('safari', 'golf', 'travel')),
+     format         TEXT    NOT NULL DEFAULT '',
+     pages          INTEGER,
+     year           INTEGER,
+     isbn           TEXT,
+     tagline        TEXT    NOT NULL DEFAULT '',
+     blurb          TEXT    NOT NULL DEFAULT '',
+     highlights     TEXT    NOT NULL DEFAULT '[]',
+     preview        TEXT    NOT NULL DEFAULT '',
+     cover_url      TEXT,
+     back_cover_url TEXT,
+     palette        TEXT    NOT NULL DEFAULT '["#c94b1b","#f2b134"]',
+     motif          TEXT    NOT NULL DEFAULT 'sun',
+     prices         TEXT    NOT NULL,
+     available      INTEGER NOT NULL DEFAULT 1,
+     featured       INTEGER NOT NULL DEFAULT 0,
+     published      INTEGER NOT NULL DEFAULT 1,
+     created_at     TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+     updated_at     TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+   );
+   INSERT INTO books_v2 (id, slug, title, author, theme, format, year, isbn, blurb, preview, cover_url, palette, motif, prices, available, featured, published, created_at, updated_at)
+     SELECT id, slug, title, author, theme, format, year, isbn, blurb, preview, cover_url, palette, motif, prices, available, featured, published, created_at, updated_at FROM books;
+   DROP TABLE books;
+   ALTER TABLE books_v2 RENAME TO books;
+   CREATE INDEX books_theme ON books (theme);
+   CREATE INDEX books_series ON books (series_no);`,
 ];
 
 export function openDb(file = ':memory:') {

@@ -1,4 +1,4 @@
-try { localStorage.removeItem('sp_cart'); } catch {}
+try { localStorage.removeItem('aak_cart'); } catch {}
     const p = new URLSearchParams(location.search);
     const sid = p.get('session_id');
     if (sid) {

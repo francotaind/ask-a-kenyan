@@ -6,16 +6,16 @@ import { slugify } from './schemas.js';
 
 const TABLES = {
   books: {
-    json: ['palette', 'prices'],
+    json: ['palette', 'prices', 'highlights'],
     bool: ['available', 'featured', 'published'],
-    search: ['title', 'author', 'blurb'],
-    sort: { newest: 'created_at DESC, id DESC', oldest: 'created_at ASC, id ASC', title: 'title COLLATE NOCASE ASC', year: 'year DESC, title ASC' },
+    search: ['title', 'subtitle', 'author', 'blurb'],
+    sort: { newest: 'created_at DESC, id DESC', oldest: 'created_at ASC, id ASC', title: 'title COLLATE NOCASE ASC', year: 'year DESC, title ASC', series: 'series_no IS NULL, series_no ASC, title ASC' },
   },
   posts: {
     json: ['palette', 'tags'],
     bool: ['published'],
     search: ['title', 'excerpt', 'body', 'author'],
-    sort: { newest: 'COALESCE(published_at, created_at) DESC, id DESC', oldest: 'COALESCE(published_at, created_at) ASC, id ASC', title: 'title COLLATE NOCASE ASC', year: 'COALESCE(published_at, created_at) DESC' },
+    sort: { newest: 'COALESCE(published_at, created_at) DESC, id DESC', oldest: 'COALESCE(published_at, created_at) ASC, id ASC', title: 'title COLLATE NOCASE ASC', year: 'COALESCE(published_at, created_at) DESC', series: 'COALESCE(published_at, created_at) DESC' },
   },
 };
 

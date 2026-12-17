@@ -53,3 +53,7 @@ td .sub { color: var(--ink-soft); font-size: .82rem; }
   .field.half, .field.third { grid-column: span 6; }
   .prices { grid-template-columns: repeat(3, 1fr); }
 }
+.admin .badge { background: var(--gold); color: var(--ink); }
+.admin .topbar .btn { color: var(--cream); border-color: var(--cream); }
+.admin .topbar .muted { color: #D9CCB8; }
+.admin h1, .admin h2 { font-family: var(--display) !important; text-transform: uppercase; font-weight: 400; }

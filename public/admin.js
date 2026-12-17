@@ -1,10 +1,10 @@
-/* Savanna Pages admin: CRUD for books and blog posts */
+/* Ask a Kenyan admin: CRUD for books and blog posts */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const CURRENCIES = ['USD', 'CAD', 'AUD', 'EUR', 'GBP'];
   const MOTIFS = ['sun', 'flag', 'elephant', 'mountain', 'acacia', 'birds'];
-  const state = { tab: 'books', page: 1, q: '', editing: null, token: sessionStorage.getItem('sp_admin') || '' };
+  const state = { tab: 'books', page: 1, q: '', editing: null, token: sessionStorage.getItem('aak_admin') || '' };
 
   // ---------- API ----------
   async function api(path, opts = {}) {
@@ -24,7 +24,7 @@
     state.token = token;
     try {
       const s = await api('/stats');
-      sessionStorage.setItem('sp_admin', token);
+      sessionStorage.setItem('aak_admin', token);
       $('#login').hidden = true; $('#panel').hidden = false; $('#who').hidden = false;
       $('#stats').textContent = `${s.books} books · ${s.posts} posts`;
       load();
@@ -35,14 +35,14 @@
     }
   }
   function signOut() {
-    sessionStorage.removeItem('sp_admin'); state.token = '';
+    sessionStorage.removeItem('aak_admin'); state.token = '';
     $('#panel').hidden = true; $('#who').hidden = true; $('#login').hidden = false;
   }
 
   // ---------- List ----------
   const fmtDate = (d) => d ? new Date(d).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '';
   async function load() {
-    const params = new URLSearchParams({ page: state.page, limit: 25, sort: 'newest', ...(state.q ? { q: state.q } : {}) });
+    const params = new URLSearchParams({ page: state.page, limit: 25, sort: state.tab === 'books' ? 'series' : 'newest', ...(state.q ? { q: state.q } : {}) });
     const res = await api(`/${state.tab}?${params}`).catch((e) => { toast(e.message); return null; });
     if (!res) return;
     const isBooks = state.tab === 'books';
@@ -55,7 +55,7 @@
       </tr></thead>
       <tbody>${res.data.map((it) => `
         <tr>
-          <td><div class="title">${esc(it.title)}</div><div class="sub">${esc(isBooks ? it.author : it.excerpt.slice(0, 80))}</div></td>
+          <td><div class="title">${isBooks && it.series_no ? `${it.series_no}. ` : ''}${esc(it.title)}</div><div class="sub">${esc(isBooks ? it.author : it.excerpt.slice(0, 80))}</div></td>
           <td>${isBooks ? esc(it.theme) : esc((it.tags || []).join(', '))}</td>
           <td>${isBooks ? `$${it.prices.USD.toFixed(2)}` : esc(fmtDate(it.published_at))}</td>
           <td><span class="pill ${it.published ? '' : 'draft'}">${it.published ? 'Published' : 'Draft'}</span>${isBooks && !it.available ? ' <span class="pill draft">Unavailable</span>' : ''}${isBooks && it.featured ? ' <span class="pill">Featured</span>' : ''}</td>
@@ -82,19 +82,25 @@
     const prices = b.prices || {};
     return [
       field('title', 'Title', text('title', b.title, 'required maxlength="200"'), 'half'),
-      field('author', 'Author', text('author', b.author, 'required maxlength="120"'), 'half'),
-      field('theme', 'Theme', `<select id="f-theme" name="theme">${['safari', 'golf'].map((t) => `<option ${b.theme === t ? 'selected' : ''}>${t}</option>`).join('')}</select>`, 'third'),
-      field('format', 'Format', text('format', b.format, 'placeholder="Paperback · 300 pages"'), 'third'),
+      field('subtitle', 'Subtitle', text('subtitle', b.subtitle, 'maxlength="200"'), 'half'),
+      field('author', 'Author(s)', text('author', b.author ?? 'Paul Omollo & Christopher Omondi', 'required maxlength="160"'), 'half'),
+      field('series_no', 'Book number in series', text('series_no', b.series_no ?? '', 'type="number" min="1" max="999"'), 'third'),
+      field('theme', 'Theme', `<select id="f-theme" name="theme">${['safari', 'travel', 'golf'].map((t) => `<option ${b.theme === t ? 'selected' : ''}>${t}</option>`).join('')}</select>`, 'third'),
+      field('format', 'Format', text('format', b.format, 'placeholder="Paperback · 128 pages"'), 'third'),
+      field('pages', 'Pages', text('pages', b.pages ?? '', 'type="number" min="1"'), 'third'),
       field('year', 'Year', text('year', b.year ?? '', 'type="number" min="1900" max="2100"'), 'third'),
       field('slug', 'URL slug', text('slug', b.slug, 'placeholder="made from the title if empty"'), 'half'),
       field('isbn', 'ISBN', text('isbn', b.isbn), 'half'),
       field('prices', 'Prices', `<div class="prices">${CURRENCIES.map((c) => `<label>${c}<input type="number" step="0.01" min="0.01" name="price_${c}" value="${prices[c] ?? ''}" required></label>`).join('')}</div>`),
-      field('blurb', 'Blurb', area('blurb', b.blurb, 3)),
-      field('preview', 'Preview excerpt', area('preview', b.preview, 8), '', 'Shown in "Read a preview". Separate paragraphs with a blank line; a short first line becomes the chapter heading.'),
-      field('cover_url', 'Cover image URL', text('cover_url', b.cover_url, 'type="url" placeholder="https://… (optional, otherwise a cover is drawn)"')),
-      field('palette', 'Cover colours', colors(b.palette || ['#b5462b', '#e9a23b']), 'third'),
-      field('motif', 'Cover motif', `<select id="f-motif" name="motif">${MOTIFS.map((m) => `<option ${b.motif === m ? 'selected' : ''}>${m}</option>`).join('')}</select>`, 'third'),
-      field('flags', 'Options', `<div class="checks">${check('published', 'Published', b.published ?? true)}${check('available', 'In stock', b.available ?? true)}${check('featured', 'Featured', b.featured)}</div>`),
+      field('tagline', 'Back-cover headline', text('tagline', b.tagline, 'maxlength="200" placeholder="Before you pay a deposit, ask a Kenyan."')),
+      field('blurb', 'Blurb', area('blurb', b.blurb, 4)),
+      field('highlights', 'Inside this book', area('highlights', (b.highlights || []).join('\n'), 4), '', 'one point per line'),
+      field('preview', 'Sample excerpt (optional)', area('preview', b.preview, 6), '', 'Shown under "Look inside". Blank line between paragraphs; a short first line becomes the chapter label.'),
+      field('cover_url', 'Front cover image', text('cover_url', b.cover_url, 'placeholder="/covers/book-6-front.webp or https://…"'), 'half'),
+      field('back_cover_url', 'Back cover image', text('back_cover_url', b.back_cover_url, 'placeholder="/covers/book-6-back.webp or https://…"'), 'half'),
+      field('palette', 'Fallback cover colours', colors(b.palette || ['#c94b1b', '#f2b134']), 'third'),
+      field('motif', 'Fallback motif', `<select id="f-motif" name="motif">${MOTIFS.map((m) => `<option ${b.motif === m ? 'selected' : ''}>${m}</option>`).join('')}</select>`, 'third'),
+      field('flags', 'Options', `<div class="checks">${check('published', 'Published', b.published ?? true)}${check('available', 'In stock', b.available ?? true)}${check('featured', 'Featured', b.featured)}</div>`, 'third'),
     ].join('');
   }
   function postForm(p = {}) {
@@ -107,7 +113,7 @@
       field('body', 'Article', area('body', p.body, 14), '', 'Blank line between paragraphs. Start a line with "## " for a heading, wrap *words* for italics.'),
       field('tags', 'Tags', text('tags', (p.tags || []).join(', '), 'placeholder="safari, travel tips"'), 'half', 'comma separated'),
       field('published_at', 'Publish date', text('published_at', local, 'type="datetime-local"'), 'half'),
-      field('cover_url', 'Header image URL', text('cover_url', p.cover_url, 'type="url" placeholder="https://… (optional)"')),
+      field('cover_url', 'Header image', text('cover_url', p.cover_url, 'placeholder="https://… or /covers/… (optional)"')),
       field('palette', 'Header colours', colors(p.palette || ['#2f6b3a', '#c9b458']), 'third'),
       field('flags', 'Options', `<div class="checks">${check('published', 'Published', p.published ?? true)}</div>`, 'third'),
     ].join('');
@@ -123,10 +129,13 @@
       palette: [get('palette0'), get('palette1')], published: f.has('published'),
     };
     if (state.tab === 'books') {
+      const num = (k) => (get(k) ? Number(get(k)) : null);
       return {
-        ...common, author: get('author'), theme: get('theme'), format: get('format'),
-        year: get('year') ? Number(get('year')) : null, isbn: nul('isbn'),
-        blurb: get('blurb'), preview: get('preview'), motif: get('motif'),
+        ...common, subtitle: get('subtitle'), author: get('author'), theme: get('theme'), format: get('format'),
+        series_no: num('series_no'), pages: num('pages'), year: num('year'), isbn: nul('isbn'),
+        tagline: get('tagline'), blurb: get('blurb'), preview: get('preview'), motif: get('motif'),
+        highlights: get('highlights').split('\n').map((h) => h.trim()).filter(Boolean),
+        back_cover_url: nul('back_cover_url'),
         prices: Object.fromEntries(CURRENCIES.map((c) => [c, Number(get(`price_${c}`))])),
         available: f.has('available'), featured: f.has('featured'),
       };

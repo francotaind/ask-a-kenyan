@@ -111,14 +111,14 @@ export function checkoutRoutes(repo, config) {
       body: JSON.stringify({
         intent: 'CAPTURE',
         purchase_units: [{
-          description: 'Savanna Pages books',
+          description: 'Ask a Kenyan books',
           amount: {
             currency_code: c, value: money(cart.total),
             breakdown: { item_total: { currency_code: c, value: money(cart.subtotal) }, shipping: { currency_code: c, value: money(cart.shipping) } },
           },
           items: cart.lines.map((l) => ({ name: l.book.title.slice(0, 127), quantity: String(l.quantity), category: 'PHYSICAL_GOODS', unit_amount: { currency_code: c, value: money(l.unit) } })),
         }],
-        payment_source: { paypal: { experience_context: { shipping_preference: 'GET_FROM_FILE', user_action: 'PAY_NOW', brand_name: 'Savanna Pages' } } },
+        payment_source: { paypal: { experience_context: { shipping_preference: 'GET_FROM_FILE', user_action: 'PAY_NOW', brand_name: 'Ask a Kenyan' } } },
       }),
     });
     res.json({ id: data.id });

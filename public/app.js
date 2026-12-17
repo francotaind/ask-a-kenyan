@@ -1,4 +1,4 @@
-/* Savanna Pages storefront */
+/* Ask a Kenyan storefront */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const store = {
@@ -15,8 +15,8 @@
     demo: false,
     filter: 'all',
     query: '',
-    currency: store.get('sp_currency') || guessCurrency(),
-    cart: JSON.parse(store.get('sp_cart') || '[]'),
+    currency: store.get('aak_currency') || guessCurrency(),
+    cart: JSON.parse(store.get('aak_cart') || '[]'),
   };
 
   // ---------- Currency ----------
@@ -51,43 +51,60 @@
     for (const w of words) { if ((cur + ' ' + w).trim().length > max) { lines.push(cur.trim()); cur = w; } else cur += ' ' + w; }
     lines.push(cur.trim()); return lines;
   }
+  /** A drawn cover in the series style, for books added without a cover image. */
   function cover(b) {
     if (b.cover_url) return `<img class="cover" src="${esc(b.cover_url)}" alt="Cover of ${esc(b.title)}" loading="lazy">`;
-    const [a, c] = b.palette;
-    const lines = wrap(b.title, 16);
-    const title = lines.map((l, i) => `<text x="100" y="${232 + i * 22}" text-anchor="middle" font-family="Georgia,serif" font-size="19" font-weight="700" fill="#fff">${esc(l)}</text>`).join('');
-    return `<svg class="cover" viewBox="0 0 200 300" role="img" aria-label="Cover of ${esc(b.title)}">
-      <defs><linearGradient id="g-${b.slug}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${a}"/></linearGradient></defs>
-      <rect width="200" height="300" fill="url(#g-${b.slug})"/>
-      <path d="M0 195 Q60 180 100 192 T200 188 V300 H0Z" fill="rgba(0,0,0,.25)"/>
-      ${MOTIFS[b.motif] || MOTIFS.sun}
-      <text x="100" y="36" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2" fill="rgba(255,255,255,.85)">${esc(b.author.toUpperCase())}</text>
+    const [a, c] = b.palette || ['#c94b1b', '#f2b134'];
+    const lines = wrap(b.title.toUpperCase(), 12).slice(0, 4);
+    const title = lines.map((l, i) => `<text x="16" y="${86 + i * 30}" font-family="Anton, Impact, sans-serif" font-size="30" fill="#FFF4E3">${esc(l)}</text>`).join('');
+    return `<svg class="cover" viewBox="0 0 200 320" role="img" aria-label="Cover of ${esc(b.title)}">
+      <rect width="200" height="320" fill="${esc(a)}"/>
+      <rect width="200" height="18" fill="${esc(c)}"/><rect y="18" width="200" height="3" fill="#17120E"/>
+      <circle cx="170" cy="120" r="70" fill="#fff" opacity=".14"/>
+      <text x="16" y="44" font-family="Archivo, sans-serif" font-size="8" font-weight="700" letter-spacing="2" fill="#FFF4E3">ASK A KENYAN</text>
       ${title}
+      ${MOTIFS[b.motif] ? `<g transform="translate(40 150) scale(.6)" opacity=".5">${MOTIFS[b.motif]}</g>` : ''}
+      <path d="M0 262 Q60 248 110 256 T200 252 V320 H0Z" fill="#17120E"/>
+      <text x="100" y="300" text-anchor="middle" font-family="Archivo, sans-serif" font-size="7" font-weight="700" letter-spacing="1.4" fill="#FFF4E3">${esc(b.author.toUpperCase())}</text>
     </svg>`;
   }
 
   // ---------- Catalog ----------
+  const seriesLabel = (b) => (b.series_no ? `Book ${b.series_no}` : b.theme);
   function renderGrid() {
     const q = state.query.trim().toLowerCase();
     const list = state.books.filter((b) =>
       (state.filter === 'all' || b.theme === state.filter) &&
-      (!q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q)));
+      (!q || [b.title, b.subtitle, b.author, b.blurb].join(' ').toLowerCase().includes(q)));
     $('#grid').innerHTML = list.length ? list.map((b) => `
       <article class="card">
-        <button class="cover-btn" data-open="${b.slug}" aria-label="View ${esc(b.title)}">${cover(b)}</button>
-        <span class="tag ${b.theme}">${b.theme}</span>
+        <button class="cover-btn" data-open="${esc(b.slug)}" aria-label="View ${esc(b.title)}">${cover(b)}</button>
+        <span class="series-no">${esc(seriesLabel(b))}</span>
         <h3>${esc(b.title)}</h3>
-        <p class="author">by ${esc(b.author)}</p>
+        ${b.subtitle ? `<p class="subtitle">${esc(b.subtitle)}</p>` : ''}
         <div class="links">
-          ${b.preview ? `<button class="link-btn" data-preview="${b.slug}">Read a preview</button>` : ''}
-          <button class="link-btn" data-open="${b.slug}">Details</button>
+          <button class="link-btn" data-preview="${esc(b.slug)}">Look inside</button>
+          <button class="link-btn" data-open="${esc(b.slug)}">Details</button>
         </div>
         <div class="row">
           <span class="price">${fmt(b.prices[state.currency])}</span>
-          ${b.available ? `<button class="btn primary add" data-add="${b.slug}">Add to cart</button>` : '<span class="muted small">Out of stock</span>'}
+          ${b.available ? `<button class="btn primary add" data-add="${esc(b.slug)}">Add to cart</button>` : '<span class="muted small">Out of stock</span>'}
         </div>
       </article>`).join('') : '<p class="empty">No books match that search.</p>';
   }
+
+  function renderHeroAndFooter() {
+    const withCovers = state.books.filter((b) => b.cover_url).slice(0, 5);
+    const n = withCovers.length;
+    $('#heroBooks').innerHTML = withCovers.map((b, i) => {
+      const k = i - (n - 1) / 2;
+      return `<img src="${esc(b.cover_url)}" alt="" style="transform: translate(calc(-50% + ${k * 44}%), -50%) rotate(${k * 6}deg); z-index: ${10 - Math.abs(Math.round(k))}">`;
+    }).join('');
+    $('#seriesList').innerHTML = state.books.map((b) => `<li><button data-open="${esc(b.slug)}">${esc(b.title)}</button></li>`).join('');
+  }
+
+  const insideList = (b) => (b.highlights && b.highlights.length
+    ? `<div class="inside"><h4>Inside</h4><ul>${b.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul></div>` : '');
 
   function openBook(id) {
     const b = bySlug(id);
@@ -96,60 +113,66 @@
       <div class="detail">
         ${cover(b)}
         <div>
-          <span class="tag ${b.theme}">${b.theme}</span>
+          <p class="kicker dark">Ask a Kenyan · ${esc(seriesLabel(b))}</p>
           <h2>${esc(b.title)}</h2>
-          <p class="author"><em>by ${esc(b.author)}</em></p>
-          <p class="meta">${[b.format, b.year, b.isbn && `ISBN ${b.isbn}`].filter(Boolean).map(esc).join(' · ')}</p>
+          ${b.subtitle ? `<p class="subtitle">${esc(b.subtitle)}</p>` : ''}
+          ${b.tagline ? `<p class="tagline">${esc(b.tagline)}</p>` : ''}
           <p>${esc(b.blurb)}</p>
+          ${insideList(b)}
+          <p class="meta">${[`by ${b.author}`, b.format, b.year, b.isbn && `ISBN ${b.isbn}`].filter(Boolean).map(esc).join(' · ')}</p>
           <div class="actions-row">
             <span class="price">${fmt(b.prices[state.currency])}</span>
-            ${b.available ? `<button class="btn primary" data-add="${b.slug}" data-close-after>Add to cart</button>` : '<span class="muted">Out of stock</span>'}
-            ${b.preview ? `<button class="btn ghost" data-preview="${b.slug}">Read a preview</button>` : ''}
+            ${b.available ? `<button class="btn primary" data-add="${esc(b.slug)}" data-close-after>Add to cart</button>` : '<span class="muted">Out of stock</span>'}
+            <button class="btn ghost" data-preview="${esc(b.slug)}">Look inside</button>
           </div>
         </div>
       </div>`;
     $('#bookDialog').showModal();
   }
 
-  // ---------- Book preview reader ----------
+  // ---------- Look inside ----------
   function openPreview(slug) {
     const b = bySlug(slug);
-    if (!b || !b.preview) return;
-    $('#bookDialog').open && $('#bookDialog').close();
-    const [first, ...rest] = b.preview.split(/\n\s*\n/);
-    // A short first block is a chapter heading
-    const heading = first.length < 60 ? `<p class="chapter">${esc(first)}</p>` : '';
-    const paras = (heading ? rest : [first, ...rest]).map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
+    if (!b) return;
+    if ($('#bookDialog').open) $('#bookDialog').close();
+    let excerpt = '';
+    if (b.preview) {
+      const [first, ...rest] = b.preview.split(/\n\s*\n/);
+      const heading = first.length < 60 ? `<p class="chapter">${esc(first)}</p>` : '';
+      excerpt = `<div class="excerpt">${heading}${(heading ? rest : [first, ...rest]).map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')}</div>`;
+    }
     $('#previewBody').innerHTML = `
-      <div class="page">
-        <p class="kicker">Preview</p>
-        <h2>${esc(b.title)}</h2>
-        <p class="by">by ${esc(b.author)}</p>
-        ${heading}${paras}
+      <div class="look">
+        ${b.back_cover_url ? `<figure class="back"><img src="${esc(b.back_cover_url)}" alt="Back cover of ${esc(b.title)}"><figcaption>Back cover</figcaption></figure>` : `<div class="back">${cover(b)}</div>`}
+        <div class="page">
+          <p class="kicker">Look inside · ${esc(seriesLabel(b))}</p>
+          <h2>${esc(b.title)}</h2>
+          <p class="by">by ${esc(b.author)}</p>
+          ${b.tagline ? `<h3>${esc(b.tagline)}</h3>` : ''}
+          <p>${esc(b.blurb)}</p>
+          ${insideList(b)}
+          ${excerpt}
+        </div>
       </div>
       <div class="end">
-        <span>End of preview · ${fmt(b.prices[state.currency])}</span>
-        ${b.available ? `<button class="btn primary" data-add="${b.slug}" data-close-after>Add to cart</button>` : ''}
+        <span>${esc(b.format || '')}${b.format ? ' · ' : ''}${fmt(b.prices[state.currency])}</span>
+        ${b.available ? `<button class="btn primary" data-add="${esc(b.slug)}" data-close-after>Add to cart</button>` : ''}
       </div>`;
     $('#previewDialog').showModal();
     $('#previewDialog').scrollTop = 0;
   }
 
   // ---------- Blog ----------
-  function band(palette) {
-    const [a, c] = palette || ['#2f6b3a', '#c9b458'];
-    return `<svg class="band-art" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true" width="100%">
-      <rect width="400" height="110" fill="${esc(c)}"/><circle cx="300" cy="60" r="34" fill="#fff" opacity=".55"/>
-      <path d="M0 80 Q100 62 200 76 T400 70 V110 H0Z" fill="${esc(a)}"/></svg>`;
-  }
-  const postDate = (p) => p.published_at ? new Date(p.published_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '';
+  // Each post card carries one of the series' Ankara bands, picked by position
+  const bandFor = (i) => `covers/band-${(i % 5) + 1}.webp`;
+  const postDate = (p) => (p.published_at ? new Date(p.published_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '');
   function renderPosts() {
     const list = state.showAllPosts ? state.posts : state.posts.slice(0, 3);
-    $('#posts').innerHTML = list.length ? list.map((p) => `
+    $('#posts').innerHTML = list.length ? list.map((p, i) => `
       <button class="post-card" data-post="${esc(p.slug)}">
-        ${p.cover_url ? `<img class="band-art" src="${esc(p.cover_url)}" alt="" loading="lazy" style="object-fit:cover;width:100%">` : band(p.palette)}
+        <img class="${p.cover_url ? 'swatch' : 'band-art'}" src="${esc(p.cover_url || bandFor(i))}" alt="" style="${p.cover_url ? 'width:100%;object-fit:cover' : ''}">
         <div class="body">
-          <span class="post-meta">${esc(postDate(p))}${p.author ? ` · ${esc(p.author)}` : ''}</span>
+          <span class="post-meta">${esc(postDate(p))}</span>
           <h3>${esc(p.title)}</h3>
           <p>${esc(p.excerpt)}</p>
           <div class="tags">${(p.tags || []).map((t) => `<span>${esc(t)}</span>`).join('')}</div>
@@ -159,7 +182,7 @@
     btn.hidden = state.posts.length <= 3;
     btn.textContent = state.showAllPosts ? 'Show fewer' : `All articles (${state.posts.length})`;
   }
-  /** Very small, safe formatter: blank lines split paragraphs, "## " starts a heading, *text* is italic. */
+  /** Small, safe formatter: blank lines split paragraphs, "## " starts a heading, *text* is italic. */
   function formatBody(text) {
     return text.split(/\n\s*\n/).map((block) => {
       const t = esc(block.trim()).replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
@@ -167,10 +190,11 @@
     }).join('');
   }
   function openPost(slug) {
-    const p = state.posts.find((x) => x.slug === slug);
+    const i = state.posts.findIndex((x) => x.slug === slug);
+    const p = state.posts[i];
     if (!p) return;
     $('#postBody').innerHTML = `
-      ${p.cover_url ? `<img class="hero-band" src="${esc(p.cover_url)}" alt="" style="object-fit:cover;width:100%">` : band(p.palette).replace('band-art', 'hero-band')}
+      <img class="hero-band" src="${esc(p.cover_url || bandFor(i))}" alt="">
       <div class="page">
         <p class="kicker">${esc((p.tags || [])[0] || 'Blog')}</p>
         <h2>${esc(p.title)}</h2>
@@ -186,13 +210,13 @@
   const bySlug = (slug) => state.books.find((x) => x.slug === slug);
 
   // ---------- Cart ----------
-  const saveCart = () => { store.set('sp_cart', JSON.stringify(state.cart)); renderCart(); };
+  const saveCart = () => { store.set('aak_cart', JSON.stringify(state.cart)); renderCart(); };
   function addToCart(id) {
     const line = state.cart.find((l) => l.id === id);
     if (line) line.qty = Math.min(20, line.qty + 1); else state.cart.push({ id, qty: 1 });
     saveCart();
     const b = bySlug(id);
-    toast(`Added “${b.title}” to your cart`);
+    toast(`Added ${b.title} to your cart`);
   }
   function totals() {
     const subtotal = state.cart.reduce((s, l) => {
@@ -303,7 +327,7 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, ms);
   }
   function setCurrency(cur) {
-    state.currency = cur; store.set('sp_currency', cur);
+    state.currency = cur; store.set('aak_currency', cur);
     $('#currency').value = cur;
     renderGrid(); renderCart(); renderShipNote(); loadPayPal();
   }
@@ -348,7 +372,7 @@
   // ---------- Boot ----------
   async function boot() {
     try {
-      const [booksRes, postsRes, cfgRes] = await Promise.all([fetch('/api/books?limit=100&sort=oldest'), fetch('/api/posts?limit=50'), fetch('/api/config')]);
+      const [booksRes, postsRes, cfgRes] = await Promise.all([fetch('/api/books?limit=100&sort=series'), fetch('/api/posts?limit=50'), fetch('/api/config')]);
       if (!booksRes.ok || !postsRes.ok || !cfgRes.ok) throw new Error('no api');
       state.books = (await booksRes.json()).data;
       state.posts = (await postsRes.json()).data;
@@ -366,6 +390,7 @@
     if (!state.config) $('#adminLink').hidden = true; // static preview has no server
     if (new URLSearchParams(location.search).get('checkout') === 'cancelled') toast('Checkout cancelled. Your cart is saved.', 3500);
     setCurrency(state.currency);
+    renderHeroAndFooter();
     renderPosts();
     if (location.hash.startsWith('#post-')) openPost(location.hash.slice(6));
   }

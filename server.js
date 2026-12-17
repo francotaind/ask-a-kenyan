@@ -11,7 +11,7 @@ if (config.seedOnStart && repo.books.count() === 0 && repo.posts.count() === 0) 
 }
 
 const server = app.listen(config.port, () => {
-  console.log(`Savanna Pages running at ${config.siteUrl}`);
+  console.log(`Ask a Kenyan running at ${config.siteUrl}`);
   console.log(`  Stripe: ${config.stripeSecretKey ? 'on' : 'off'} · PayPal: ${config.paypalClientId ? 'on' : 'off'} · Admin: ${config.adminToken ? `${config.siteUrl}/admin` : 'off (set ADMIN_TOKEN)'}`);
 });
 

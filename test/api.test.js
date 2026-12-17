@@ -16,9 +16,9 @@ beforeEach(() => {
   createApp({ db, config: baseConfig }).repo.seed(loadSeed());
 });
 
-test('seed has 10 books and several posts', async () => {
+test('seed has the 5 series books and several posts', async () => {
   const books = await request(app).get('/api/books?limit=100').expect(200);
-  assert.equal(books.body.total, 10);
+  assert.equal(books.body.total, 5);
   const posts = await request(app).get('/api/posts').expect(200);
   assert.ok(posts.body.total >= 5);
 });
@@ -26,19 +26,21 @@ test('seed has 10 books and several posts', async () => {
 test('public list supports theme filter, search and paging', async () => {
   const golf = await request(app).get('/api/books?theme=golf&limit=100').expect(200);
   assert.ok(golf.body.data.every((b) => b.theme === 'golf'));
-  const q = await request(app).get('/api/books?q=Kilimanjaro').expect(200);
-  assert.equal(q.body.data[0].slug, 'tee-time-kilimanjaro');
-  const p = await request(app).get('/api/books?limit=3&page=2&sort=title').expect(200);
-  assert.equal(p.body.data.length, 3);
-  assert.equal(p.body.pages, 4);
+  const q = await request(app).get('/api/books?q=Lamu').expect(200);
+  assert.equal(q.body.data[0].slug, 'lions-to-lamu');
+  const p = await request(app).get('/api/books?limit=3&page=2&sort=series').expect(200);
+  assert.equal(p.body.data.length, 2);
+  assert.equal(p.body.pages, 2);
+  assert.equal(p.body.data[0].series_no, 4);
   await request(app).get('/api/books?limit=500').expect(400);
   const like = await request(app).get('/api/books?q=%25').expect(200);
   assert.equal(like.body.total, 0, 'LIKE wildcards are escaped');
 });
 
-test('book detail by slug includes the preview', async () => {
-  const r = await request(app).get('/api/books/long-rains').expect(200);
-  assert.match(r.body.preview, /rains were late/);
+test('book detail by slug includes covers and highlights', async () => {
+  const r = await request(app).get('/api/books/a-million-hooves').expect(200);
+  assert.equal(r.body.cover_url, '/covers/book-2-front.webp');
+  assert.equal(r.body.highlights.length, 4);
   await request(app).get('/api/books/nope').expect(404);
 });
 
@@ -80,9 +82,10 @@ test('validation and conflicts', async () => {
   const bad = await request(app).post('/api/admin/books').set(auth).send({ title: '', theme: 'tennis' }).expect(400);
   assert.ok(bad.body.issues.length >= 3);
   await request(app).post('/api/admin/books').set(auth).send({ title: 'X', author: 'Y', theme: 'golf', prices, hacker: 1 }).expect(400);
-  await request(app).post('/api/admin/books').set(auth).send({ slug: 'long-rains', title: 'X', author: 'Y', theme: 'golf', prices }).expect(409);
-  const dup = await request(app).post('/api/admin/books').set(auth).send({ title: 'The Long Rains', author: 'Y', theme: 'golf', prices }).expect(201);
-  assert.equal(dup.body.slug, 'the-long-rains');
+  await request(app).post('/api/admin/books').set(auth).send({ slug: 'lions-to-lamu', title: 'X', author: 'Y', theme: 'golf', prices }).expect(409);
+  const dup = await request(app).post('/api/admin/books').set(auth).send({ title: 'Lions to Lamu', author: 'Y', theme: 'travel', prices }).expect(201);
+  assert.equal(dup.body.slug, 'lions-to-lamu-2');
+  await request(app).post('/api/admin/books').set(auth).send({ title: 'X', author: 'Y', theme: 'golf', prices, cover_url: '//evil.example/x.png' }).expect(400);
   await request(app).post('/api/admin/books').set(auth).set('Content-Type', 'application/json').send('{bad').expect(400);
 });
 
@@ -96,6 +99,27 @@ test('post CRUD and tag filter', async () => {
   assert.equal(draft.body.published, false);
   await request(app).get('/api/posts/hello-savanna').expect(404);
   await request(app).delete(`/api/admin/posts/${created.body.id}`).set(auth).expect(204);
+});
+
+test('migrations upgrade a version-1 database without losing books', async () => {
+  const Database = (await import('better-sqlite3')).default;
+  const { mkdtempSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const file = `${mkdtempSync(`${tmpdir()}/aak-`)}/old.db`;
+  const old = new Database(file);
+  old.exec(`CREATE TABLE books (id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT NOT NULL UNIQUE, title TEXT NOT NULL, author TEXT NOT NULL,
+    theme TEXT NOT NULL, format TEXT NOT NULL DEFAULT '', year INTEGER, isbn TEXT, blurb TEXT NOT NULL DEFAULT '', preview TEXT NOT NULL DEFAULT '',
+    cover_url TEXT, palette TEXT NOT NULL DEFAULT '[]', motif TEXT NOT NULL DEFAULT 'sun', prices TEXT NOT NULL, available INTEGER NOT NULL DEFAULT 1,
+    featured INTEGER NOT NULL DEFAULT 0, published INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL DEFAULT '', updated_at TEXT NOT NULL DEFAULT '');
+    CREATE TABLE posts (id INTEGER PRIMARY KEY, slug TEXT UNIQUE, title TEXT, author TEXT, excerpt TEXT, body TEXT, tags TEXT, cover_url TEXT, palette TEXT, published INTEGER, published_at TEXT, created_at TEXT, updated_at TEXT);
+    INSERT INTO books (slug, title, author, theme, prices) VALUES ('old-book', 'Old Book', 'Someone', 'golf', '{"USD":1,"CAD":1,"AUD":1,"EUR":1,"GBP":1}');
+    PRAGMA user_version = 1;`);
+  old.close();
+  const db = openDb(file);
+  assert.equal(db.pragma('user_version', { simple: true }), 2);
+  const row = db.prepare("SELECT slug, highlights, subtitle FROM books").get();
+  assert.deepEqual(row, { slug: 'old-book', highlights: '[]', subtitle: '' });
+  db.close();
 });
 
 test('checkout rejects bad carts before contacting a payment provider', async () => {
