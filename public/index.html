@@ -41,15 +41,24 @@
     <section class="hero">
       <div class="hero-inner">
         <div class="hero-text">
-          <p class="kicker">Five guides · Two Kenyan authors</p>
-          <h1>Before you book,<br>ask a Kenyan.</h1>
-          <p class="lead">Most guides to Kenya are written by visitors. These are written by two Kenyans who welcome visitors for a living: when to go, what it really costs, and how to see the country like a regular.</p>
-          <div class="hero-cta">
+          <p class="kicker rise" style="--d:.05s">Five guides · Two Kenyan authors</p>
+          <h1><span class="ln"><span>Before you book,</span></span><span class="ln"><span>ask a Kenyan.</span></span></h1>
+          <p class="lead rise" style="--d:.55s">Most guides to Kenya are written by visitors. These are written by two Kenyans who welcome visitors for a living: when to go, what it really costs, and how to see the country like a regular.</p>
+          <div class="hero-cta rise" style="--d:.7s">
             <a class="btn light" href="#books">Browse the series</a>
             <a class="btn outline-light" href="#authors">Meet the authors</a>
           </div>
         </div>
         <div class="hero-books" id="heroBooks" aria-hidden="true"></div>
+      </div>
+      <div class="herd" aria-hidden="true">
+        <svg viewBox="0 0 360 40" width="360" height="40">
+          <g fill="#17120E" id="beest">
+            <path d="M4 22 q2-8 12-8 h12 q4 0 6-4 l3-4 2 1-1 5 q4 0 5 3 l-4 2 q-2 4-6 5 v14 h-3 l-1-10 h-12 l-2 10 h-3 l1-12 q-6-1-8 4z"/>
+          </g>
+          <use href="#beest" x="52" y="2"/><use href="#beest" x="96" y="-1"/><use href="#beest" x="150" y="1"/>
+          <use href="#beest" x="196" y="3"/><use href="#beest" x="252" y="0"/><use href="#beest" x="300" y="2"/>
+        </svg>
       </div>
       <svg class="horizon" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 70 C240 40 420 52 640 62 S1100 38 1440 58 V120 H0Z" fill="#17120E"/>
@@ -59,6 +68,8 @@
         </g>
       </svg>
     </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"></div></div>
 
     <section id="books" class="section">
       <div class="section-head">

@@ -91,6 +91,7 @@
           ${b.available ? `<button class="btn primary add" data-add="${esc(b.slug)}">Add to cart</button>` : '<span class="muted small">Out of stock</span>'}
         </div>
       </article>`).join('') : '<p class="empty">No books match that search.</p>';
+    animateCatalog();
   }
 
   function renderHeroAndFooter() {
@@ -98,7 +99,7 @@
     const n = withCovers.length;
     $('#heroBooks').innerHTML = withCovers.map((b, i) => {
       const k = i - (n - 1) / 2;
-      return `<img src="${esc(b.cover_url)}" alt="" style="transform: translate(calc(-50% + ${k * 44}%), -50%) rotate(${k * 6}deg); z-index: ${10 - Math.abs(Math.round(k))}">`;
+      return `<img src="${esc(b.cover_url)}" alt="" style="--k: ${k}; --i: ${i}; z-index: ${10 - Math.abs(Math.round(k))}">`;
     }).join('');
     $('#seriesList').innerHTML = state.books.map((b) => `<li><button data-open="${esc(b.slug)}">${esc(b.title)}</button></li>`).join('');
   }
@@ -181,6 +182,7 @@
     const btn = $('#allPostsBtn');
     btn.hidden = state.posts.length <= 3;
     btn.textContent = state.showAllPosts ? 'Show fewer' : `All articles (${state.posts.length})`;
+    reveal('.post-card');
   }
   /** Small, safe formatter: blank lines split paragraphs, "## " starts a heading, *text* is italic. */
   function formatBody(text) {
@@ -215,6 +217,7 @@
     const line = state.cart.find((l) => l.id === id);
     if (line) line.qty = Math.min(20, line.qty + 1); else state.cart.push({ id, qty: 1 });
     saveCart();
+    const cb = $('#cartBtn'); cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump');
     const b = bySlug(id);
     toast(`Added ${b.title} to your cart`);
   }
@@ -369,6 +372,51 @@
   $('#paypalDemoBtn').addEventListener('click', () => demoPaid('paypal'));
   $('#year').textContent = new Date().getFullYear();
 
+  // ---------- Motion ----------
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let revealer = null;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('anim');
+    revealer = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); revealer.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+  }
+  /** Fades elements up as they scroll into view, staggered by their position in a row. */
+  function reveal(selector, step = .08) {
+    if (!revealer) return;
+    document.querySelectorAll(selector).forEach((el, i) => {
+      if (el.classList.contains('reveal')) return;
+      el.classList.add('reveal');
+      el.style.setProperty('--d', `${(i % 5) * step}s`);
+      revealer.observe(el);
+    });
+  }
+  function tilt(el) {
+    if (!canHover || reduceMotion || el.dataset.tilt) return;
+    el.dataset.tilt = '1';
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5; const y = (e.clientY - r.top) / r.height - .5;
+      el.style.transform = `perspective(700px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-6px)`;
+    });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+  }
+  function animateCatalog() {
+    reveal('.card');
+    document.querySelectorAll('.cover-btn').forEach(tilt);
+  }
+  function buildTicker() {
+    const set = [1, 2, 3, 4, 5, 1, 2, 3, 4, 5].map((n) => `<img src="covers/band-${n}.webp" alt="">`).join('');
+    $('.ticker-track').innerHTML = set + set;
+  }
+  function settleHeroBooks() {
+    document.querySelectorAll('#heroBooks img').forEach((img) => {
+      img.addEventListener('animationend', () => img.classList.add('done'), { once: true });
+      if (reduceMotion) img.classList.add('done');
+    });
+  }
+
   // ---------- Boot ----------
   async function boot() {
     try {
@@ -391,7 +439,10 @@
     if (new URLSearchParams(location.search).get('checkout') === 'cancelled') toast('Checkout cancelled. Your cart is saved.', 3500);
     setCurrency(state.currency);
     renderHeroAndFooter();
+    settleHeroBooks();
+    buildTicker();
     renderPosts();
+    reveal('.section-head, .search-row, .authors-intro, .author-card, .trust', .12);
     if (location.hash.startsWith('#post-')) openPost(location.hash.slice(6));
   }
   boot();
