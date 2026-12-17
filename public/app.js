@@ -1,6 +1,10 @@
 /* Savanna Pages storefront */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } },
+  };
   const state = {
     books: [],
     shipping: null,
@@ -9,8 +13,8 @@
     demo: false,
     filter: 'all',
     query: '',
-    currency: localStorage.getItem('sp_currency') || guessCurrency(),
-    cart: JSON.parse(localStorage.getItem('sp_cart') || '[]'),
+    currency: store.get('sp_currency') || guessCurrency(),
+    cart: JSON.parse(store.get('sp_cart') || '[]'),
   };
 
   // ---------- Currency ----------
@@ -100,7 +104,7 @@
   }
 
   // ---------- Cart ----------
-  const saveCart = () => { localStorage.setItem('sp_cart', JSON.stringify(state.cart)); renderCart(); };
+  const saveCart = () => { store.set('sp_cart', JSON.stringify(state.cart)); renderCart(); };
   function addToCart(id) {
     const line = state.cart.find((l) => l.id === id);
     if (line) line.qty = Math.min(20, line.qty + 1); else state.cart.push({ id, qty: 1 });
@@ -217,7 +221,7 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, ms);
   }
   function setCurrency(cur) {
-    state.currency = cur; localStorage.setItem('sp_currency', cur);
+    state.currency = cur; store.set('sp_currency', cur);
     $('#currency').value = cur;
     renderGrid(); renderCart(); renderShipNote(); loadPayPal();
   }

@@ -15,7 +15,7 @@
     <a class="btn primary" href="/">Keep browsing</a>
   </main>
   <script>
-    localStorage.removeItem('sp_cart');
+    try { localStorage.removeItem('sp_cart'); } catch {}
     const p = new URLSearchParams(location.search);
     const sid = p.get('session_id');
     if (sid) {
