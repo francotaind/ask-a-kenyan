@@ -1,0 +1,322 @@
+{
+  "books": [
+    {
+      "title": "Red Dust over the Mara",
+      "author": "Wanjiru Kamau",
+      "theme": "safari",
+      "format": "Paperback · 312 pages",
+      "year": 2024,
+      "blurb": "A Maasai Mara guide's memoir of thirty migration seasons, from the first river crossing he watched as a boy to leading travellers from five continents across the plains.",
+      "palette": [
+        "#b5462b",
+        "#e9a23b"
+      ],
+      "motif": "sun",
+      "prices": {
+        "USD": 24.99,
+        "CAD": 33.99,
+        "AUD": 37.99,
+        "EUR": 23.99,
+        "GBP": 19.99
+      },
+      "preview": "Chapter One: The First Crossing\n\nI was nine the morning my uncle woke me before the birds. \"Today you see the river,\" he said, and that was all. We walked for two hours through grass taller than me, and the whole way I could hear it before I saw it: a low thunder, like a storm that had decided to live on the ground.\n\nWhen we reached the ridge above the Mara River, the far bank was black with wildebeest. They pressed against the edge, thousands of them, calling and shoving, and not one would be the first to jump. My uncle crouched beside me and put his hand on my shoulder. \"Watch the one who doubts the least,\" he said.\n\nThirty seasons later I still say those words to every traveller who rides in my Land Cruiser. Most of them think I am talking about the animals.",
+      "slug": "red-dust-mara",
+      "available": true,
+      "featured": true
+    },
+    {
+      "title": "The Fairway and the Acacia",
+      "author": "Otieno Odhiambo",
+      "theme": "golf",
+      "format": "Hardcover · 268 pages",
+      "year": 2023,
+      "blurb": "Part travelogue, part love letter to the game: a Nairobi caddie-turned-pro plays the courses of the Rift Valley, where warthogs graze the rough and giraffes watch the 18th green.",
+      "palette": [
+        "#2f6b3a",
+        "#c9b458"
+      ],
+      "motif": "flag",
+      "prices": {
+        "USD": 29.99,
+        "CAD": 40.99,
+        "AUD": 45.99,
+        "EUR": 28.99,
+        "GBP": 24.99
+      },
+      "preview": "1. Limuru, Hole Seven\n\nThe first time I carried a bag I was twelve and it was heavier than I was. The man who owned it played in a white cap and never once looked at me, but at the seventh hole his ball came to rest beside a tea bush and he finally asked my opinion. \"Left of the flag,\" I said. \"The green runs toward the valley.\"\n\nHe hit it left of the flag. The ball rolled toward the valley and stopped a foot from the hole. He gave me a hundred shillings and a look I have never forgotten, the look of a man who has just realised the boy beside him can see something he cannot.\n\nThis book is about that kind of seeing. It is about the courses of the Rift Valley and the people who know them by heart.",
+      "slug": "fairway-acacia",
+      "available": true,
+      "featured": true
+    },
+    {
+      "title": "Where the Red Elephants Walk",
+      "author": "Achieng Njeri",
+      "theme": "safari",
+      "format": "Paperback · 284 pages",
+      "year": 2025,
+      "blurb": "Tsavo's dust-reddened elephants, the rangers who protect them and the villages on the park's edge, told through a year of walking safaris.",
+      "palette": [
+        "#8a3b22",
+        "#d97a3a"
+      ],
+      "motif": "elephant",
+      "prices": {
+        "USD": 22.99,
+        "CAD": 31.49,
+        "AUD": 34.99,
+        "EUR": 21.99,
+        "GBP": 18.49
+      },
+      "preview": "Day One\n\nThe elephants of Tsavo are not grey. Visitors always ask why, and the rangers always give the same answer: the soil here is red, and the elephants wear it like a coat. They dust themselves against the sun and the flies, and by the end of a dry season they are the colour of the road.\n\nWe set out at six with two rangers, a tracker named Lekishon and a rifle nobody wanted to use. Walking safaris are slow on purpose. You notice the dung beetle and the broken branch and the smell of a buffalo that passed an hour ago.\n\nBy noon we had found the herd, forty animals spread along a dry riverbed, digging for water with their feet.",
+      "slug": "lions-of-tsavo-east",
+      "available": true,
+      "featured": false
+    },
+    {
+      "title": "Tee Time Under Kilimanjaro",
+      "author": "Kiprono Chebet",
+      "theme": "golf",
+      "format": "Paperback · 240 pages",
+      "year": 2024,
+      "blurb": "A comic novel about a struggling golf lodge on the Amboseli plains, a stubborn bull elephant and the tournament that could save everything.",
+      "palette": [
+        "#3a5f7d",
+        "#f1c27d"
+      ],
+      "motif": "mountain",
+      "prices": {
+        "USD": 19.99,
+        "CAD": 27.49,
+        "AUD": 30.99,
+        "EUR": 18.99,
+        "GBP": 15.99
+      },
+      "preview": "Chapter 1\n\nThe Amboseli Plains Golf Lodge had nine holes, eleven staff, four paying guests and one elephant, and the elephant was the only one of them who never complained about the greens.\n\nHis name, according to the groundsman, was Mzee Juma. He had arrived three seasons ago, eaten the flagstick on the fourth hole and decided to stay. Each morning he walked the course in the same order as the scorecard, which the head pro, Daudi, found both insulting and strangely encouraging.\n\n\"If an elephant can learn the layout,\" Daudi told the owner, \"so can the investors.\"\n\nThe investors arrived on a Tuesday. Mzee Juma was waiting on the first tee.",
+      "slug": "tee-time-kilimanjaro",
+      "available": true,
+      "featured": false
+    },
+    {
+      "title": "The Long Rains",
+      "author": "Muthoni Wairimu",
+      "theme": "safari",
+      "format": "Hardcover · 356 pages",
+      "year": 2022,
+      "blurb": "Samburu herders, a lost photographer and a season that refuses to break: a novel about drought, endurance and the people who read the savanna like a book.",
+      "palette": [
+        "#4d4a7a",
+        "#d8a35d"
+      ],
+      "motif": "acacia",
+      "prices": {
+        "USD": 27.99,
+        "CAD": 37.99,
+        "AUD": 42.99,
+        "EUR": 26.99,
+        "GBP": 22.99
+      },
+      "preview": "I.\n\nThe rains were late, and in Samburu that is not a matter of weather. It is a matter of which goats will live and which wells will hold and which daughters will marry before the cattle are sold.\n\nNkoitiko counted the days on a string tied with knots, one for each morning the sky stayed white. She had forty-one knots when the photographer arrived, a thin man with too many bags who asked if he could follow the herders to the far grazing grounds.\n\nHer father laughed at him. Her brother asked for his watch. Nkoitiko said nothing and tied the forty-second knot, because she had already seen how the stranger looked at the horizon: like someone who was also waiting for something that might not come.",
+      "slug": "long-rains",
+      "available": true,
+      "featured": false
+    },
+    {
+      "title": "The 19th Hole at Nanyuki",
+      "author": "Kamau Mwangi",
+      "theme": "golf",
+      "format": "Paperback · 198 pages",
+      "year": 2025,
+      "blurb": "Short stories set around a clubhouse on the equator, where farmers, pilots, caddies and visiting champions trade tales after the round.",
+      "palette": [
+        "#5b7d2f",
+        "#e6d38a"
+      ],
+      "motif": "flag",
+      "prices": {
+        "USD": 18.99,
+        "CAD": 25.99,
+        "AUD": 28.99,
+        "EUR": 17.99,
+        "GBP": 14.99
+      },
+      "preview": "The Pilot's Handicap\n\nEvery Friday the bush pilots came in from the airstrip with dust on their boots and lies already prepared. The barman at the Equator Club kept a chalkboard behind him with each pilot's claimed handicap and, beneath it in smaller letters, his actual one.\n\nCaptain Wambui's numbers matched. That was what made the others nervous.\n\n\"Nobody tells the truth about golf,\" said old Mr. Gitau, who had farmed wheat on the slopes of Mount Kenya for fifty years. \"That is what the nineteenth hole is for. You tell the truth about everything else.\"\n\nSo they did. These are the stories they told.",
+      "slug": "nineteenth-hole-nanyuki",
+      "available": true,
+      "featured": false
+    },
+    {
+      "title": "Diaries of the Great Migration",
+      "author": "Njoroge Kariuki",
+      "theme": "safari",
+      "format": "Illustrated hardcover · 224 pages",
+      "year": 2023,
+      "blurb": "A naturalist's illustrated field journal following two million wildebeest from the Serengeti to the Mara and back.",
+      "palette": [
+        "#7a5230",
+        "#e2b36b"
+      ],
+      "motif": "birds",
+      "prices": {
+        "USD": 34.99,
+        "CAD": 47.99,
+        "AUD": 53.99,
+        "EUR": 32.99,
+        "GBP": 28.99
+      },
+      "preview": "July 14, Lamai Wedge\n\nDawn, 6:12. The herds have reached the northern Serengeti. From the kopje I count columns of wildebeest stretching to the horizon in three directions, each animal following the one ahead as if the line itself were the creature and they were only its parts.\n\nI sketch a zebra at the edge of the column. Zebras come first, the guides say, because they eat the tall grass the wildebeest cannot. The two species travel together like an old married couple, each convinced the other could not survive alone.\n\n7:40. A crocodile on the sandbank, motionless. I draw it in four lines. It is the easiest animal to sketch and the hardest to forget.",
+      "slug": "great-migration-diaries",
+      "available": true,
+      "featured": false
+    },
+    {
+      "title": "Savanna Swing",
+      "author": "Akinyi Omondi",
+      "theme": "golf",
+      "format": "Paperback · 226 pages",
+      "year": 2024,
+      "blurb": "How a girl from Kisumu taught herself golf on a cattle pasture and went on to play for Kenya. An inspiring sports memoir.",
+      "palette": [
+        "#9c3d54",
+        "#f0b66b"
+      ],
+      "motif": "sun",
+      "prices": {
+        "USD": 21.99,
+        "CAD": 29.99,
+        "AUD": 33.99,
+        "EUR": 20.99,
+        "GBP": 17.49
+      },
+      "preview": "Prologue\n\nIn Kisumu there was no golf course for children like me, so I made one. Nine holes on my grandfather's grazing land, each one a tin can pushed into the earth. The cattle were my gallery and they were not impressed.\n\nMy club was a borrowed seven-iron with a cracked grip. I wrapped it in bicycle tape and hit stones until my hands bled, then balls when I could find them, which was rarely. On a good day I lost only two.\n\nWhen I tell this story now, people expect it to be sad. It is not. Those were the happiest rounds of golf I have ever played.",
+      "slug": "savanna-swing",
+      "available": true,
+      "featured": false
+    },
+    {
+      "slug": "ngong-hills-ninth-green",
+      "title": "From the Ngong Hills to the Ninth Green",
+      "author": "Wambui Nyambura",
+      "theme": "golf",
+      "format": "Paperback · 254 pages",
+      "year": 2025,
+      "blurb": "A history of golf in Kenya told through ten clubs, from colonial-era fairways to the young Kenyan players now carrying the game into the future.",
+      "palette": [
+        "#355e4a",
+        "#d9c07a"
+      ],
+      "motif": "mountain",
+      "available": true,
+      "featured": false,
+      "prices": {
+        "USD": 23.99,
+        "CAD": 32.99,
+        "AUD": 36.99,
+        "EUR": 22.99,
+        "GBP": 19.49
+      },
+      "preview": "Introduction\n\nGolf came to Kenya as a visitor's game, played on land that was not theirs to give. It would be dishonest to tell this story without saying that first.\n\nBut a game, like a language, belongs to whoever learns to speak it well. Over a century, the caddies who carried the bags became the coaches who taught the members' children. Their own children became champions.\n\nThis book visits ten clubs, from the highlands to the coast, and asks the same question at each one: who plays here now, and how did they get here?"
+    },
+    {
+      "slug": "night-drive-laikipia",
+      "title": "Night Drive in Laikipia",
+      "author": "Lemayian Saitoti",
+      "theme": "safari",
+      "format": "Paperback · 290 pages",
+      "year": 2025,
+      "blurb": "A Maasai tracker's account of nocturnal safaris on the Laikipia plateau: leopards, aardvarks, star-lit conversations and the wild dogs that came back.",
+      "palette": [
+        "#1f2a44",
+        "#c98b3a"
+      ],
+      "motif": "birds",
+      "available": true,
+      "featured": true,
+      "prices": {
+        "USD": 25.99,
+        "CAD": 35.49,
+        "AUD": 39.99,
+        "EUR": 24.99,
+        "GBP": 20.99
+      },
+      "preview": "The Red Light\n\nOn a night drive we use a red filter on the spotlight. Most animals cannot see red, so they go on with their lives while we watch, as if we were not there at all. It is the closest a human being can come to being invisible.\n\nMy first guest was a schoolteacher from Melbourne who had come to see a leopard. On the third night, at 1 a.m., we found one on a fallen fig tree, eating a dik-dik with great concentration. She did not take a single photograph. She just whispered, \"Oh,\" over and over, for twenty minutes.\n\nI have taken a thousand guests out since then. The best ones all say \"oh."
+    }
+  ],
+  "posts": [
+    {
+      "slug": "why-kenyan-voices",
+      "title": "Why we only sell books by Kenyan authors",
+      "author": "The Savanna Pages team",
+      "tags": [
+        "about",
+        "authors"
+      ],
+      "palette": [
+        "#b5462b",
+        "#e9a23b"
+      ],
+      "excerpt": "Most safari books are written by visitors. We wanted the stories told by the people who grew up on the savanna.",
+      "body": "Walk into almost any bookshop and the shelf on East African wildlife is full of names from somewhere else. Many of those books are beautiful. But they are written from the back seat of the vehicle.\n\n## The view from the driver's seat\n\nThe guides, rangers, trackers and caddies who spend their lives on the savanna see things visitors cannot. They know which waterhole dries first, which elephant is grumpy in the afternoon and why the green on the seventh hole runs toward the valley.\n\n## What that means for you\n\nEvery book in our shop is written by a Kenyan author. Every sale pays a fair royalty, and where we can, we work directly with Kenyan publishers. You get the stories from the inside, and the people who tell them get paid properly."
+    },
+    {
+      "slug": "best-time-for-the-migration",
+      "title": "When is the best time to see the Great Migration?",
+      "author": "Njoroge Kariuki",
+      "tags": [
+        "safari",
+        "travel tips"
+      ],
+      "palette": [
+        "#7a5230",
+        "#e2b36b"
+      ],
+      "excerpt": "The river crossings get the headlines, but the migration is a year-round loop. Here is how to time your trip.",
+      "body": "The Great Migration is not an event. It is a circle, roughly 800 kilometres long, that two million wildebeest, zebra and gazelle walk every year between Tanzania's Serengeti and Kenya's Maasai Mara.\n\n## July to October: the Mara\n\nThis is when the herds are in Kenya and when the famous river crossings happen. It is also the busiest season, so book early.\n\n## January to March: calving season\n\nIn the southern Serengeti, around half a million calves are born in a few weeks. Predators follow. If you want drama without crowds, this is the time.\n\n## A tip from the guides\n\nAsk your guide about the smaller rivers, not just the Mara. Some of the best crossings happen at places with no name on the map."
+    },
+    {
+      "slug": "golf-with-a-view-kenya-courses",
+      "title": "Five Kenyan golf courses with wildlife views",
+      "author": "Otieno Odhiambo",
+      "tags": [
+        "golf",
+        "travel tips"
+      ],
+      "palette": [
+        "#2f6b3a",
+        "#c9b458"
+      ],
+      "excerpt": "Where else can a giraffe watch you three-putt? A short guide to Kenyan courses where the wildlife plays through.",
+      "body": "Kenya has more than forty golf courses, and a surprising number of them share their fairways with wild animals.\n\n## Expect company\n\nWarthogs graze the rough. Monkeys steal balls from bags. On some courses near the parks, local rules allow a free drop if your ball lands near a hippo. (Please take the drop.)\n\n## Play early\n\nMornings are cooler, the light is gold and the animals are most active. Most clubs welcome visitors; call ahead and ask for a caddie. They know every break on every green and most of them have stories worth the fee on their own.\n\n## Read before you go\n\nOtieno Odhiambo's *The Fairway and the Acacia* covers many of these courses in depth."
+    },
+    {
+      "slug": "meet-akinyi-omondi",
+      "title": "Meet the author: Akinyi Omondi",
+      "author": "The Savanna Pages team",
+      "tags": [
+        "authors",
+        "golf",
+        "interview"
+      ],
+      "palette": [
+        "#9c3d54",
+        "#f0b66b"
+      ],
+      "excerpt": "The author of Savanna Swing on tin-can golf holes, her first set of real clubs and what she hopes young readers take away.",
+      "body": "Akinyi Omondi taught herself golf on a cattle pasture outside Kisumu using a cracked seven-iron. Her memoir, *Savanna Swing*, follows her journey to the national team.\n\n## What made you write the book?\n\n\"Girls kept asking me how I started. The honest answer was: badly, with stones and tin cans. I wanted them to know that is allowed.\"\n\n## What do you hope readers take away?\n\n\"That the beginning does not have to look like anybody else's beginning. Mine had cows in it.\"\n\n## What are you reading now?\n\n\"*Night Drive in Laikipia*. I have never been on a night safari and now I need to go.\" "
+    },
+    {
+      "slug": "packing-books-for-safari",
+      "title": "What to read on safari (and what to leave at home)",
+      "author": "Wanjiru Kamau",
+      "tags": [
+        "safari",
+        "reading list"
+      ],
+      "palette": [
+        "#4d4a7a",
+        "#d8a35d"
+      ],
+      "excerpt": "Long drives, quiet afternoons in camp and early nights. A guide's reading list for your trip to the savanna.",
+      "body": "Safari days have a rhythm: an early game drive, a long quiet middle of the day while the animals rest, then a second drive until sunset. That middle part is perfect for reading.\n\n## Bring one book about the place\n\nSomething that tells you about the land you are in. You will notice more on the afternoon drive.\n\n## Bring one book that has nothing to do with it\n\nA novel, a comedy, anything. Your mind needs a rest from looking.\n\n## Our suggestions\n\nFor the place: *Diaries of the Great Migration* or *Where the Red Elephants Walk*. For the rest: *Tee Time Under Kilimanjaro*, which will make you laugh out loud in your tent."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin · Savanna Pages</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+  <header class="topbar">
+    <a class="brand" href="/">Savanna Pages <span class="badge">Admin</span></a>
+    <div class="actions" id="who" hidden>
+      <span class="muted small" id="stats"></span>
+      <button class="btn ghost sm" id="logout">Sign out</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section id="login" class="login" hidden>
+      <h1>Sign in</h1>
+      <p class="muted">Enter the admin token from the server's <code>ADMIN_TOKEN</code> setting.</p>
+      <form id="loginForm">
+        <label for="token">Admin token</label>
+        <input id="token" type="password" autocomplete="current-password" required>
+        <p class="error" id="loginError" hidden></p>
+        <button class="btn primary" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <section id="panel" hidden>
+      <div class="toolbar">
+        <div class="tabs" role="tablist">
+          <button class="chip active" data-tab="books" role="tab">Books</button>
+          <button class="chip" data-tab="posts" role="tab">Blog posts</button>
+        </div>
+        <input id="q" type="search" placeholder="Search" aria-label="Search">
+        <button class="btn primary sm" id="newBtn">New book</button>
+      </div>
+      <div class="table-wrap">
+        <table id="table"></table>
+      </div>
+      <div class="pager">
+        <button class="btn ghost sm" id="prev">Previous</button>
+        <span id="pageInfo" class="muted small"></span>
+        <button class="btn ghost sm" id="next">Next</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="editor" class="editor">
+    <form id="form" novalidate>
+      <div class="editor-head">
+        <h2 id="formTitle">New book</h2>
+        <button type="button" class="close" data-cancel aria-label="Close">×</button>
+      </div>
+      <div id="fields" class="fields"></div>
+      <p class="error" id="formError" hidden></p>
+      <div class="editor-foot">
+        <button type="button" class="btn ghost" data-cancel>Cancel</button>
+        <button type="submit" class="btn primary" id="saveBtn">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm" class="editor confirm">
+    <div class="page">
+      <h2>Delete this item?</h2>
+      <p id="confirmText"></p>
+      <div class="editor-foot">
+        <button class="btn ghost" id="confirmNo">Cancel</button>
+        <button class="btn danger" id="confirmYes">Delete</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="admin.js"></script>
+</body>
+</html>

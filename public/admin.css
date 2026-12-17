@@ -1,0 +1,55 @@
+.admin .badge { font: 600 .7rem system-ui, sans-serif; background: var(--ink); color: #fff; padding: 3px 8px; border-radius: 999px; margin-left: 6px; }
+.admin .actions { margin-left: auto; }
+.admin-main { padding: 28px clamp(16px, 4vw, 48px); font-family: system-ui, sans-serif; }
+.btn.sm { padding: 7px 14px; font-size: .85rem; }
+.btn.danger { background: #a12a1a; border-color: #a12a1a; color: #fff; }
+.login { max-width: 420px; margin: 8vh auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+.login h1 { margin-top: 0; font-family: Georgia, serif; }
+.login form { display: grid; gap: 10px; }
+input, textarea, select { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: 15px system-ui, sans-serif; color: var(--ink); }
+textarea { resize: vertical; line-height: 1.5; }
+label { font-size: .85rem; font-weight: 600; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+.toolbar .tabs { display: flex; gap: 8px; }
+.toolbar #q { width: auto; flex: 1; min-width: 180px; max-width: 360px; border-radius: 999px; }
+.toolbar #newBtn { margin-left: auto; }
+.table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); background: var(--sand); }
+tr:last-child td { border-bottom: 0; }
+td .title { font-weight: 600; }
+td .sub { color: var(--ink-soft); font-size: .82rem; }
+.pill { display: inline-block; font-size: .75rem; padding: 2px 9px; border-radius: 999px; background: #d9ead6; color: #2f6b3a; }
+.pill.draft { background: #eee; color: #666; }
+.row-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.pager { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 16px; }
+.editor { border: 0; border-radius: 16px; padding: 0; width: min(760px, calc(100% - 24px)); max-height: 92vh; box-shadow: var(--shadow); background: var(--sand); color: var(--ink); font-family: system-ui, sans-serif; }
+.editor::backdrop { background: rgba(43, 29, 18, .55); }
+.editor-head { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; background: var(--sand); border-bottom: 1px solid var(--line); z-index: 1; }
+.editor-head h2 { margin: 0; font-family: Georgia, serif; }
+.editor-head .close { position: static; }
+.fields { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; padding: 20px 24px; }
+.field { display: grid; gap: 5px; grid-column: span 6; }
+.field.half { grid-column: span 3; }
+.field.third { grid-column: span 2; }
+.field.fifth { grid-column: span 6; }
+.prices { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.prices label { font-weight: 400; font-size: .78rem; color: var(--ink-soft); }
+.checks { display: flex; flex-wrap: wrap; gap: 18px; }
+.checks label { display: flex; align-items: center; gap: 6px; font-weight: 400; }
+.checks input { width: auto; }
+.colors { display: flex; gap: 8px; }
+.colors input { padding: 2px; height: 38px; }
+.field .err { color: #a12a1a; font-size: .8rem; }
+.field.invalid input, .field.invalid textarea, .field.invalid select { border-color: #a12a1a; }
+.hint { font-size: .78rem; color: var(--ink-soft); font-weight: 400; }
+.editor-foot { position: sticky; bottom: 0; display: flex; justify-content: flex-end; gap: 10px; padding: 14px 24px; background: var(--sand); border-top: 1px solid var(--line); }
+#formError { padding: 0 24px; }
+.confirm .page { padding: 24px; }
+.confirm h2 { margin-top: 0; font-family: Georgia, serif; }
+.confirm .editor-foot { position: static; padding: 0; border: 0; }
+@media (max-width: 640px) {
+  .field.half, .field.third { grid-column: span 6; }
+  .prices { grid-template-columns: repeat(3, 1fr); }
+}

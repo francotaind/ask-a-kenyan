@@ -15,8 +15,8 @@
     </a>
     <nav class="nav">
       <a href="#books">Books</a>
+      <a href="#blog">Blog</a>
       <a href="#authors">Our authors</a>
-      <a href="#shipping">Shipping &amp; payment</a>
     </nav>
     <div class="actions">
       <label class="sr-only" for="currency">Currency</label>
@@ -46,7 +46,7 @@
         <p class="lead">Every book here is by a Kenyan author: game drives across the Mara, walking safaris in Tsavo, and golf played where the rough is shared with warthogs and the gallery is a herd of giraffe.</p>
         <div class="hero-cta">
           <a class="btn primary" href="#books">Browse the books</a>
-          <a class="btn ghost" href="#shipping">We ship to AU · US · CA · UK · EU</a>
+          <a class="btn ghost" href="#blog">Read the blog</a>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -99,6 +99,14 @@
       <div id="grid" class="grid" aria-live="polite"></div>
     </section>
 
+    <section id="blog" class="section">
+      <div class="section-head">
+        <h2>From the blog</h2>
+        <button id="allPostsBtn" class="chip">All articles</button>
+      </div>
+      <div id="posts" class="posts"></div>
+    </section>
+
     <section id="authors" class="section band">
       <div class="two-col">
         <div>
@@ -114,41 +122,40 @@
       </div>
     </section>
 
-    <section id="shipping" class="section">
-      <h2>Shipping &amp; payment</h2>
-      <div class="cards">
-        <div class="info-card">
-          <h3>Where we ship</h3>
-          <p>Australia, the United States, Canada, the United Kingdom and Europe (all EU countries, plus Switzerland, Norway and Iceland).</p>
-          <p class="muted" id="shipNote"></p>
+    <section class="section trust-wrap" aria-label="Shipping and payment">
+      <div class="trust">
+        <div>
+          <h3>Secure checkout, shipped worldwide</h3>
+          <p class="muted" id="shipNote">We ship to Australia, the US, Canada, the UK and Europe.</p>
         </div>
-        <div class="info-card">
-          <h3>How you can pay</h3>
-          <ul class="pay-list">
-            <li><b>Everywhere:</b> Visa, Mastercard, American Express, Apple Pay, Google Pay, PayPal</li>
-            <li><b>Australia:</b> Afterpay, Klarna, PayPal Pay in 4</li>
-            <li><b>United States:</b> Klarna, Afterpay, Cash App Pay, Venmo, PayPal Pay Later</li>
-            <li><b>Canada:</b> Klarna, Afterpay</li>
-            <li><b>Europe &amp; UK:</b> Klarna, Clearpay, iDEAL, Bancontact, SEPA Direct Debit, EPS, Przelewy24, PayPal Pay Later</li>
-          </ul>
-          <p class="muted">Card and local payments are processed securely by Stripe. Wallet payments by PayPal. We never see your card details.</p>
+        <div class="marks" aria-label="Accepted payment methods">
+          <span>Visa</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span><span>Google Pay</span><span>PayPal</span><span>Klarna</span>
         </div>
-      </div>
-      <div class="pay-badges" aria-label="Accepted payment methods">
-        <span>VISA</span><span>Mastercard</span><span>AMEX</span><span>Apple Pay</span><span>Google Pay</span><span>PayPal</span><span>Klarna</span><span>Afterpay</span><span>iDEAL</span><span>SEPA</span>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <p>© <span id="year"></span> Savanna Pages. Books by Kenyan authors about safari and golf on the savanna.</p>
-    <p class="muted">Prices include no sales tax, GST or VAT unless stated at checkout.</p>
+    <p class="muted"><a id="adminLink" href="/admin">Admin</a></p>
   </footer>
 
   <!-- Book detail dialog -->
   <dialog id="bookDialog" class="book-dialog">
     <button class="close" data-close aria-label="Close">×</button>
     <div id="bookDetail"></div>
+  </dialog>
+
+  <!-- Book preview reader -->
+  <dialog id="previewDialog" class="reader">
+    <button class="close" data-close aria-label="Close">×</button>
+    <div id="previewBody"></div>
+  </dialog>
+
+  <!-- Blog post reader -->
+  <dialog id="postDialog" class="reader post-reader">
+    <button class="close" data-close aria-label="Close">×</button>
+    <article id="postBody"></article>
   </dialog>
 
   <!-- Cart drawer -->
@@ -162,11 +169,12 @@
     <div class="cart-foot">
       <div class="totals" id="totals"></div>
       <p id="checkoutError" class="error" role="alert" hidden></p>
-      <button id="stripeBtn" class="btn primary block">Pay with card, Apple Pay, Google Pay, Klarna &amp; more</button>
+      <button id="stripeBtn" class="btn primary block">Checkout</button>
+      <p class="muted small center">Card, Apple Pay, Google Pay, Klarna and more</p>
       <div class="or"><span>or</span></div>
       <div id="paypalButtons"></div>
       <button id="paypalDemoBtn" class="btn paypal block" hidden>Pay with PayPal</button>
-      <p class="muted small">Secure checkout. You'll enter your shipping address on the next step.</p>
+      
     </div>
   </aside>
 
